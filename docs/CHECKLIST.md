@@ -16,7 +16,7 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 - [x] `/kbs/[id]/sources`: multi-file upload, add URL / sitemap, per-document pipeline status, chunk count, errors + retry, delete
 - [x] `/kbs/[id]/chat`: conversations (new, rename, delete), streaming markdown answers, citation chips, confidence badge, feedback, starter questions, debug toggle (retrieved chunks + scores)
 - [x] Source viewer side panel: exact passage highlighted in its page/section, link to the PDF page
-- [~] `/kbs/[id]/settings`: retrieval settings, fallback, support link, widget theme, allowed origins, embed snippet, live preview, key rotation
+- [x] `/kbs/[id]/settings`: retrieval settings, fallback, support link, widget theme, allowed origins, embed snippet, live preview, key rotation
 
 ### Phase 8 — Evals and analytics
 
@@ -26,8 +26,8 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 
 ### Phase 9 — Widget
 
-- [ ] `widget.js` (vanilla TS, Shadow DOM): floating button, panel, streaming, citations with passage, feedback, theme from settings
-- [ ] `/widget-demo`: fake Northwind website with the widget embedded
+- [x] `widget.js` (vanilla TS, Shadow DOM): floating button, panel, streaming, citations with passage, feedback, theme from settings
+- [x] `/widget-demo`: fake Northwind website with the widget embedded
 
 ### Phase 10 — Tests & docs
 
@@ -39,5 +39,5 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 
 - [ ] Every answer's citations open the exact highlighted passage
 - [ ] Eval dashboard shows hit@k, correctness, faithfulness, refusal accuracy, latency + run comparison
-- [ ] The widget works on `/widget-demo`
+- [x] The widget works on `/widget-demo`
 - [ ] CI green, README complete
