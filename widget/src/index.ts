@@ -224,21 +224,25 @@ class DocMindWidget {
     this.scroll();
     let streamed = '';
     try {
-      const res = await fetch(this.url('/chat'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-        body: JSON.stringify({
-          anonId: this.anonId,
-          conversationId: this.conversationId,
-          message: question,
-        }),
-      });
+      const send = () =>
+        fetch(this.url('/chat'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+          body: JSON.stringify({
+            anonId: this.anonId,
+            conversationId: this.conversationId,
+            message: question,
+          }),
+        });
+      let res = await send();
+      if (res.status === 404 && this.conversationId) {
+        // The stored conversation is gone (deleted, or the KB was reset): start a new one.
+        this.conversationId = null;
+        storage('session')?.removeItem(`docmind:conv:${this.key}`);
+        res = await send();
+      }
       if (res.status === 429)
         throw new Error('You’re sending messages quickly. Please wait a minute and try again.');
-      if (res.status === 404 && this.conversationId) {
-        this.conversationId = null; // conversation expired or key rotated: start fresh next time
-        throw new Error('This conversation has ended. Please ask again.');
-      }
       if (!res.ok) throw new Error('The assistant is unavailable right now.');
       await readSse(res, ({ event, data }) => {
         const d = data as Record<string, unknown>;
