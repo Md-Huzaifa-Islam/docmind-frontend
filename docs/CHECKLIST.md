@@ -31,13 +31,13 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 
 ### Phase 10 — Tests & docs
 
-- [ ] Vitest unit tests (SSE parser, citations, widget helpers)
-- [ ] Playwright: upload doc → ask → click citation → highlighted source visible
-- [ ] README, screenshots
+- [x] Vitest unit tests (SSE parser, citations, widget helpers)
+- [x] Playwright: upload doc → ask → click citation → highlighted source visible
+- [x] README, screenshots
 
 ## Acceptance (spec §13, frontend items)
 
-- [ ] Every answer's citations open the exact highlighted passage
-- [ ] Eval dashboard shows hit@k, correctness, faithfulness, refusal accuracy, latency + run comparison
+- [x] Every answer's citations open the exact highlighted passage
+- [x] Eval dashboard shows hit@k, correctness, faithfulness, refusal accuracy, latency + run comparison
 - [x] The widget works on `/widget-demo`
 - [ ] CI green, README complete

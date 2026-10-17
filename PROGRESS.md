@@ -20,3 +20,7 @@
 - Done: `widget.js` (15.6 KB, vanilla TS, Shadow DOM, light/dark): launcher + dialog panel (Escape closes, focus management, aria-live), theme from KB settings with readable text colour, welcome + starter questions, streamed answers, citation chips that expand the highlighted source passage, fallback with "Contact support", thumbs feedback, 429/expired-conversation handling; `/widget-demo` fake Northwind website embedding it with one script tag; settings live preview now renders the real widget.
 - Verified: 13 unit tests (answer tokenizer incl. markup stays text, excerpt, contrast colour, anon ids), lint, typecheck; in Chrome: demo site → "Can I pay by bank transfer?" → cited answer → citation expands with the passage highlighted → "Who is the CEO of Northwind?" → fallback with Contact support; settings preview shows the widget with the KB's starters.
 - Next: phase 10 — Playwright, README, Docker clean-room check.
+
+## Phase 10 — Tests, screenshots, README (2026-10-18)
+- Done: Playwright flows (upload → ask → citation → highlighted passage in view; out-of-scope fallback; widget on `/widget-demo`; eval dashboard + run detail), CI e2e job that boots the backend repo's stack and seeds it, real screenshots of the seeded demo, README. Fixed: the widget now starts a new conversation transparently when its stored one no longer exists (found after re-seeding).
+- Verified: 4/4 Playwright tests against the production Docker image; 13 unit tests; lint; typecheck; build.
