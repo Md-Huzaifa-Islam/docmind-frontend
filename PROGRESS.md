@@ -24,3 +24,4 @@
 ## Phase 10 — Tests, screenshots, README (2026-10-18)
 - Done: Playwright flows (upload → ask → citation → highlighted passage in view; out-of-scope fallback; widget on `/widget-demo`; eval dashboard + run detail), CI e2e job that boots the backend repo's stack and seeds it, real screenshots of the seeded demo, README. Fixed: the widget now starts a new conversation transparently when its stored one no longer exists (found after re-seeding).
 - Verified: 4/4 Playwright tests against the production Docker image; 13 unit tests; lint; typecheck; build.
+- Final verification (2026-10-18): clean-room run from fresh clones of both repos passed (4/4 Playwright); CI green.

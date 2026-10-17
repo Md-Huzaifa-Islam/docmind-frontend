@@ -40,4 +40,4 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 - [x] Every answer's citations open the exact highlighted passage
 - [x] Eval dashboard shows hit@k, correctness, faithfulness, refusal accuracy, latency + run comparison
 - [x] The widget works on `/widget-demo`
-- [ ] CI green, README complete
+- [x] CI green, README complete
