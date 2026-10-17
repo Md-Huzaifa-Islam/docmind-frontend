@@ -13,10 +13,10 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 
 ### Phase 7 — Sources, chat, settings
 
-- [ ] `/kbs/[id]/sources`: multi-file upload, add URL / sitemap, per-document pipeline status, chunk count, errors + retry, delete
-- [ ] `/kbs/[id]/chat`: conversations (new, rename, delete), streaming markdown answers, citation chips, confidence badge, feedback, starter questions, debug toggle (retrieved chunks + scores)
-- [ ] Source viewer side panel: exact passage highlighted in its page/section, link to the PDF page
-- [ ] `/kbs/[id]/settings`: retrieval settings, fallback, support link, widget theme, allowed origins, embed snippet, live preview, key rotation
+- [x] `/kbs/[id]/sources`: multi-file upload, add URL / sitemap, per-document pipeline status, chunk count, errors + retry, delete
+- [x] `/kbs/[id]/chat`: conversations (new, rename, delete), streaming markdown answers, citation chips, confidence badge, feedback, starter questions, debug toggle (retrieved chunks + scores)
+- [x] Source viewer side panel: exact passage highlighted in its page/section, link to the PDF page
+- [~] `/kbs/[id]/settings`: retrieval settings, fallback, support link, widget theme, allowed origins, embed snippet, live preview, key rotation
 
 ### Phase 8 — Evals and analytics
 
