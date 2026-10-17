@@ -1,0 +1,13 @@
+# Decisions
+
+One line per decision, with the reason.
+
+- Frontend and backend are separate repositories that share no code (owner's layout). API types are written by hand in `src/lib/types.ts` from the backend's OpenAPI schema.
+- The spec is at `requirements/PROJECT_REQUIREMENTS.md` (owner's layout).
+- The spec's `widget/` package lives in this repo (`widget/src`, vanilla TypeScript) and is bundled by esbuild into `public/widget.js` during `pnpm build`, so the same origin serves the app, the widget and the API proxy.
+- Toolchain and UI primitives follow the previous portfolio projects (Next.js 15.5, React 19, Tailwind 4, Radix + shadcn-style components, React Query, sonner) for consistency; the primary colour is indigo to match the widget's default.
+- The browser talks only to the web origin; Next rewrites `/api/v1/*` to the backend (`API_INTERNAL_URL`, a build argument in Docker). The session is the backend's httpOnly cookie; writes send `X-Requested-With` (the backend's CSRF check).
+- Chat streaming uses `fetch` + a small SSE parser (`src/lib/sse.ts`) because `EventSource` only supports GET. The backend marks SSE responses `no-transform` so the proxy never compresses (and buffers) them.
+- Citation markers are turned into markdown links `[n](#cite-n)` and rendered as chips by a custom link component; `react-markdown` never renders raw HTML, so answer text can't inject markup.
+- Members see only Chat; Sources, Evals, Analytics and Settings are admin pages (the API enforces the same rule).
+- The app sends `X-Frame-Options: SAMEORIGIN` (the settings page previews the widget in a same-origin iframe); `/widget.js` is served with `Access-Control-Allow-Origin: *` so any site can load it.

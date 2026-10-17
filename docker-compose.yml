@@ -1,0 +1,19 @@
+name: docmind-frontend
+
+# Proxies /api/v1/* to the backend. Start the backend repo's compose first: it creates
+# the `docmind-net` network and exposes the API as `api`.
+services:
+  web:
+    build:
+      context: .
+      args:
+        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
+    image: docmind-web:local
+    restart: unless-stopped
+    ports: ['${WEB_PORT:-3000}:3000']
+    networks: [docmind]
+
+networks:
+  docmind:
+    name: docmind-net
+    external: true
