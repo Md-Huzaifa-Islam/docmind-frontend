@@ -20,9 +20,9 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified · `[!]` blo
 
 ### Phase 8 — Evals and analytics
 
-- [ ] `/kbs/[id]/evals`: sets, items editor, CSV import, generate candidates, start run, run history chart, compare two runs
-- [ ] `/kbs/[id]/evals/runs/[runId]`: metrics + per-question drill-down (retrieved chunks, answer, scores)
-- [ ] `/kbs/[id]/analytics`: questions per day, content gaps, top cited documents, feedback ratio
+- [x] `/kbs/[id]/evals`: sets, items editor, CSV import, generate candidates, start run, run history chart, compare two runs
+- [x] `/kbs/[id]/evals/runs/[runId]`: metrics + per-question drill-down (retrieved chunks, answer, scores)
+- [x] `/kbs/[id]/analytics`: questions per day, content gaps, top cited documents, feedback ratio
 
 ### Phase 9 — Widget
 

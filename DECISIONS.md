@@ -11,3 +11,5 @@ One line per decision, with the reason.
 - Citation markers are turned into markdown links `[n](#cite-n)` and rendered as chips by a custom link component; `react-markdown` never renders raw HTML, so answer text can't inject markup.
 - Members see only Chat; Sources, Evals, Analytics and Settings are admin pages (the API enforces the same rule).
 - The app sends `X-Frame-Options: SAMEORIGIN` (the settings page previews the widget in a same-origin iframe); `/widget.js` is served with `Access-Control-Allow-Origin: *` so any site can load it.
+- Charts use the validated four-slot categorical palette (`--series-1..4`, same as the other portfolio apps; `validate_palette.js` passes in light and dark). Light-mode green/amber are below 3:1 contrast, so every multi-series chart has a legend with values and a table view (runs table; per-day table toggle). Quality metrics share one 0–100% axis; latency is shown as numbers, never on a second axis.
+- Comparing runs is a dedicated page (`/kbs/[id]/evals/compare?a=&b=`): config diff, metric tiles with deltas, and per-question outcomes filtered to the ones that changed.

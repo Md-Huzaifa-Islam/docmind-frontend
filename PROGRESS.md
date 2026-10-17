@@ -10,3 +10,8 @@
 - Found in browser testing and fixed: the first answer in a new chat vanished because the URL update re-rendered the page mid-stream (now local state + `history.replaceState`); the mock quoted a planted instruction from the seeded partner doc (fixed in the backend: paragraph-level distrust + broader detector, regression tests); starter questions lower-cased acronyms ("aPI").
 - Verified: lint, typecheck, 7 unit tests; in Chrome against the Docker backend: sign-in, KB list, chat streaming with debug, citation → highlighted passage on PDF page 1, sources table (16 ready documents), settings form.
 - Next: phase 8 — evals dashboard and analytics.
+
+## Phase 8 — Evals dashboard and analytics (2026-10-18)
+- Done: evals page (set picker + new set, run history line chart of hit@k / correctness / faithfulness / refusal accuracy with legend values, runs table with status polling, pick-two compare, run dialog with top-k / threshold / hybrid overrides, question editor with add/edit/delete, CSV import with per-line errors, generate 30 candidates), run detail (metric tiles, filters, per-question drill-down: expected vs. answer with clickable citations, retrieved chunks with cosine/vector/FTS ranks and the expected source marked), compare page (config diff, deltas, changed-only per-question outcomes), analytics (KPIs, stacked questions-per-day bars with a table view, content gaps, most cited documents, recent negative feedback, 7/30/90-day period).
+- Verified: lint, typecheck, unit tests; in Chrome on seeded data: run history (3 runs), compare baseline vs default showed the one question hybrid fixed (429 error), drill-down for "How much does the Team plan cost?", analytics with 67 questions / 82% answer rate.
+- Next: phase 9 — widget bundle and `/widget-demo`.
