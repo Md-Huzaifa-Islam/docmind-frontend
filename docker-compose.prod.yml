@@ -1,0 +1,16 @@
+# Production override (VPS):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+# No host port: Caddy (on the external `proxy` network) reaches the app as docmind-web:3000.
+# The browser and the embeddable widget only talk to this origin; /api/v1/* is rewritten to
+# the backend on docmind-net.
+services:
+  web:
+    ports: !reset []
+    networks:
+      docmind: {}
+      proxy:
+        aliases: [docmind-web]
+
+networks:
+  proxy:
+    external: true
