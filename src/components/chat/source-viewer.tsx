@@ -1,6 +1,6 @@
 'use client';
 
-import { ExternalLink, FileText, Globe, X } from 'lucide-react';
+import { ExternalLink, FileText, FolderSync, Globe, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -25,7 +25,7 @@ export function SourceViewer({ citation, onClose }: { citation: Citation; onClos
   const original = data
     ? data.fileUrl
       ? `${data.fileUrl}${data.mime === 'application/pdf' && data.pageNumber ? `#page=${data.pageNumber}` : ''}`
-      : data.sourceType === 'URL'
+      : data.sourceType === 'URL' || data.sourceType === 'DRIVE'
         ? data.uri
         : null
     : null;
@@ -40,6 +40,8 @@ export function SourceViewer({ citation, onClose }: { citation: Citation; onClos
         <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
           {data?.sourceType === 'URL' ? (
             <Globe className="size-4" aria-hidden />
+          ) : data?.sourceType === 'DRIVE' ? (
+            <FolderSync className="size-4" aria-hidden />
           ) : (
             <FileText className="size-4" aria-hidden />
           )}
@@ -94,7 +96,9 @@ export function SourceViewer({ citation, onClose }: { citation: Citation; onClos
               <ExternalLink />
               {data?.mime === 'application/pdf' && data.pageNumber
                 ? `Open PDF at page ${data.pageNumber}`
-                : 'Open original'}
+                : data?.sourceType === 'DRIVE'
+                  ? 'Open in Google Drive'
+                  : 'Open original'}
             </a>
           </Button>
         </footer>

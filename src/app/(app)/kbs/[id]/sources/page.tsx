@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileText,
+  FolderSync,
   Globe,
   Link2,
   Loader2,
@@ -17,6 +18,7 @@ import { use, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { AdminGate } from '@/components/auth/require-auth';
 import { PageHeader } from '@/components/shell/app-shell';
+import { DriveCard, useDriveFlagToast } from '@/components/sources/drive-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -246,7 +248,7 @@ function DocumentsTable({ kbId }: { kbId: string }) {
       <EmptyState
         icon={FileText}
         title="No documents yet"
-        description="Upload files or add a URL. Each document is parsed, cleaned, chunked, embedded and indexed."
+        description="Upload files, add a URL or sync a Google Drive folder. Each document is parsed, cleaned, chunked, embedded and indexed."
       />
     );
   }
@@ -287,6 +289,8 @@ function DocumentsTable({ kbId }: { kbId: string }) {
                   <div className="flex items-start gap-2">
                     {d.sourceType === 'URL' ? (
                       <Globe className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                    ) : d.sourceType === 'DRIVE' ? (
+                      <FolderSync className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                     ) : (
                       <FileText
                         className="mt-0.5 size-4 shrink-0 text-muted-foreground"
@@ -296,8 +300,12 @@ function DocumentsTable({ kbId }: { kbId: string }) {
                     <div className="min-w-0">
                       <p className="truncate font-medium">{d.title}</p>
                       <p className="truncate text-xs text-muted-foreground">
-                        {d.sourceType === 'URL' ? d.uri : `${d.uri} · ${bytes(d.sizeBytes)}`}
-                        {d.pageCount ? ` · ${d.pageCount} pages` : ''}
+                        {d.sourceType === 'URL'
+                          ? d.uri
+                          : d.sourceType === 'DRIVE'
+                            ? `Google Drive · ${bytes(d.sizeBytes)}`
+                            : `${d.uri} · ${bytes(d.sizeBytes)}`}
+                        {d.pageCount ? ` · ${d.pageCount} page${d.pageCount === 1 ? '' : 's'}` : ''}
                       </p>
                       {d.error && (
                         <p className="mt-1 text-xs text-destructive" role="status">
@@ -343,6 +351,19 @@ function DocumentsTable({ kbId }: { kbId: string }) {
                           </a>
                         </Button>
                       </Tooltip>
+                    ) : d.sourceType === 'DRIVE' ? (
+                      <Tooltip content={<>Open in Google Drive</>}>
+                        <Button
+                          asChild
+                          size="icon"
+                          variant="ghost"
+                          aria-label={`Open ${d.title} in Google Drive`}
+                        >
+                          <a href={d.uri} target="_blank" rel="noreferrer">
+                            <ExternalLink />
+                          </a>
+                        </Button>
+                      </Tooltip>
                     ) : (
                       <Button asChild size="icon" variant="ghost" aria-label={`Open ${d.uri}`}>
                         <a href={d.uri} target="_blank" rel="noreferrer">
@@ -352,7 +373,11 @@ function DocumentsTable({ kbId }: { kbId: string }) {
                     )}
                     <ConfirmDialog
                       title={`Delete “${d.title}”?`}
-                      description="The document and all of its chunks are removed. Answers that cited it keep their text, but the citation can no longer be opened."
+                      description={
+                        d.sourceType === 'DRIVE'
+                          ? 'The document and its chunks are removed. It comes back on the next sync while the file is still in a synced Drive folder: move it out of the folder or stop syncing the folder to keep it out.'
+                          : 'The document and all of its chunks are removed. Answers that cited it keep their text, but the citation can no longer be opened.'
+                      }
                       confirmLabel="Delete"
                       onConfirm={async () => {
                         await api(`/documents/${d.id}`, { method: 'DELETE' });
@@ -379,6 +404,7 @@ function DocumentsTable({ kbId }: { kbId: string }) {
 export default function SourcesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const kb = useKb(id);
+  useDriveFlagToast();
   return (
     <AdminGate>
       <div className="mx-auto max-w-6xl">
@@ -390,6 +416,7 @@ export default function SourcesPage({ params }: { params: Promise<{ id: string }
           <Uploader kbId={id} />
           <AddUrl kbId={id} />
         </div>
+        <DriveCard kbId={id} />
         <DocumentsTable kbId={id} />
       </div>
     </AdminGate>
