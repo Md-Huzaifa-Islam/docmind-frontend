@@ -44,11 +44,13 @@ export interface KnowledgeBase {
 export type DocStatus =
   'QUEUED' | 'PARSING' | 'CLEANING' | 'CHUNKING' | 'EMBEDDING' | 'INDEXING' | 'READY' | 'FAILED';
 
+export type SourceType = 'FILE' | 'URL' | 'DRIVE';
+
 export interface DocumentRow {
   id: string;
   kbId: string;
   title: string;
-  sourceType: 'FILE' | 'URL';
+  sourceType: SourceType;
   uri: string;
   mime: string;
   sizeBytes: number;
@@ -154,7 +156,7 @@ export interface ChunkView {
   id: string;
   documentId: string;
   documentTitle: string;
-  sourceType: 'FILE' | 'URL';
+  sourceType: SourceType;
   uri: string;
   mime: string;
   fileUrl: string | null;
@@ -320,4 +322,57 @@ export interface Analytics {
     comment: string | null;
     createdAt: string;
   }[];
+}
+
+// ---------- Google Drive connector ----------
+
+export interface DriveReport {
+  added: number;
+  updated: number;
+  unchanged: number;
+  removed: number;
+  skipped: Array<{ name: string; reason: string }>;
+  errors: Array<{ name: string; error: string }>;
+}
+
+export interface DriveRoot {
+  id: string;
+  folderId: string;
+  name: string;
+  status: 'pending' | 'syncing' | 'synced' | 'error';
+  report: Partial<DriveReport>;
+  documentCount: number;
+  lastSyncedAt: string | null;
+}
+
+export interface DriveStatus {
+  provider: 'mock' | 'google';
+  connected: boolean;
+  status: 'connected' | 'needs_reconnect' | null;
+  accountEmail: string | null;
+  error: string | null;
+  lastSyncAt: string | null;
+  syncMinutes: number;
+  roots: DriveRoot[];
+}
+
+export interface DriveItem {
+  id: string;
+  name: string;
+  isFolder: boolean;
+  mime: string;
+  supported: boolean;
+  reason: string | null;
+  synced: boolean;
+}
+
+export interface DriveFolder {
+  folder: { id: string; name: string };
+  items: DriveItem[];
+}
+
+export interface DriveConnectResult {
+  connected: boolean;
+  redirectUrl: string | null;
+  accountEmail: string | null;
 }
