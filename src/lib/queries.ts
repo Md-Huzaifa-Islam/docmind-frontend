@@ -10,6 +10,8 @@ import type {
   ConversationDetail,
   ConversationSummary,
   DocumentRow,
+  DriveFolder,
+  DriveStatus,
   EvalRun,
   EvalRunDetail,
   EvalSetDetail,
@@ -21,6 +23,8 @@ export const qk = {
   kbs: ['kbs'] as const,
   kb: (id: string) => ['kb', id] as const,
   documents: (kbId: string) => ['documents', kbId] as const,
+  drive: (kbId: string) => ['drive', kbId] as const,
+  driveFolder: (kbId: string, parent: string) => ['drive-folder', kbId, parent] as const,
   conversations: (kbId: string) => ['conversations', kbId] as const,
   conversation: (id: string) => ['conversation', id] as const,
   chunk: (id: string) => ['chunk', id] as const,
@@ -119,4 +123,23 @@ export const useAnalytics = (kbId: string, days: number) =>
   useQuery({
     queryKey: qk.analytics(kbId, days),
     queryFn: () => api<Analytics>(`/kbs/${kbId}/analytics`, { query: { days } }),
+  });
+
+/** Polls every 2 s while a synced folder is waiting for or running a sync. */
+export const useDrive = (kbId: string) =>
+  useQuery({
+    queryKey: qk.drive(kbId),
+    queryFn: () => api<DriveStatus>(`/kbs/${kbId}/drive`),
+    refetchInterval: (q) =>
+      q.state.data?.roots.some((r) => r.status === 'pending' || r.status === 'syncing')
+        ? 2000
+        : false,
+  });
+
+export const useDriveFolder = (kbId: string, parent: string, enabled: boolean) =>
+  useQuery({
+    queryKey: qk.driveFolder(kbId, parent),
+    queryFn: () => api<DriveFolder>(`/kbs/${kbId}/drive/folders`, { query: { parent } }),
+    enabled,
+    retry: false,
   });

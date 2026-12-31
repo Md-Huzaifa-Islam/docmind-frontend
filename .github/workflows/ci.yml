@@ -48,9 +48,22 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v7
+      - name: Pick the backend branch
+        # A PR branch tests against the backend branch of the same name when one exists
+        # (features that span both repos), otherwise against the backend's main.
+        id: backend
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/Md-Huzaifa-Islam/docmind-backend.git "$BRANCH" >/dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v7
         with:
           repository: Md-Huzaifa-Islam/docmind-backend
+          ref: ${{ steps.backend.outputs.ref }}
           path: .backend
           token: ${{ secrets.BACKEND_REPO_TOKEN || github.token }}
       - name: Start backend and seed demo data

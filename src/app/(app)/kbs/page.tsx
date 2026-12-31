@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/components/auth/auth-provider';
 import { PageHeader } from '@/components/shell/app-shell';
+import { useDriveFlagToast } from '@/components/sources/drive-card';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
@@ -84,6 +85,7 @@ function CreateKb() {
 }
 
 export default function KnowledgeBasesPage() {
+  useDriveFlagToast();
   const kbs = useKbs();
   const { isAdmin } = useAuth();
   return (

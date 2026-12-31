@@ -122,3 +122,66 @@ test('eval dashboard shows the seeded runs and metrics', async ({ page }) => {
   await expect(page.getByTestId('metric-refusalAccuracy')).toContainText('%');
   await expect(page.getByText('How much does the Team plan cost?')).toBeVisible();
 });
+
+test('sync a Google Drive folder and cite a Drive document', async ({ page }) => {
+  await signIn(page);
+  const kbId = await demoKbId(page);
+  // Start from a clean state: the demo drive may be connected by an earlier run.
+  const status = await page.request.get(`/api/v1/kbs/${kbId}/drive`, {
+    headers: { 'X-Requested-With': 'fetch' },
+  });
+  if ((await status.json()).connected) {
+    await page.request.delete(`/api/v1/kbs/${kbId}/drive`, {
+      headers: { 'X-Requested-With': 'fetch' },
+    });
+  }
+
+  await page.goto(`/kbs/${kbId}/sources`);
+  const card = page.getByTestId('drive-card');
+  await card.getByRole('button', { name: 'Connect Google Drive' }).click();
+  await expect(card).toContainText('drive-demo@northwind.example');
+
+  // The picker opens after connecting: open a folder and sync it.
+  const picker = page.getByTestId('drive-picker');
+  await picker.getByRole('button', { name: 'Open folder Support playbooks' }).click();
+  await expect(picker).toContainText("Google Sheets files aren't supported yet");
+  await page.getByRole('button', { name: 'Sync “Support playbooks”' }).click();
+
+  const root = card.getByTestId('drive-root');
+  await expect(root).toContainText('Synced', { timeout: 30_000 });
+  await expect(root).toContainText('2 documents');
+  await expect(root).toContainText('1 skipped');
+  await root.getByRole('button', { name: 'Why were files skipped?' }).click();
+  await expect(root).toContainText('Ticket volume Q4');
+
+  const row = page.getByTestId('document-row').filter({ hasText: 'Escalation playbook' });
+  await expect(row).toContainText('Google Drive');
+  await expect(row).toContainText('Ready', { timeout: 30_000 });
+  await expect(row.getByRole('link', { name: /in Google Drive/ })).toHaveAttribute(
+    'href',
+    /drive\.google\.com/,
+  );
+
+  // Ask about a synced Google Doc and open the citation: it links back to Drive.
+  await page.goto(`/kbs/${kbId}/chat`);
+  await page.getByLabel('Your question').fill('Which days is support closed in 2027?');
+  await page.getByRole('button', { name: 'Send' }).click();
+  const answer = page.getByTestId('assistant-message').last();
+  await expect(answer).toContainText('December 25', { timeout: 15_000 });
+  await answer.getByTestId('citation-chip').first().click();
+  const viewer = page.getByTestId('source-viewer');
+  await expect(viewer).toContainText('Holiday support hours 2027');
+  await expect(viewer.getByRole('link', { name: 'Open in Google Drive' })).toHaveAttribute(
+    'href',
+    /drive\.google\.com/,
+  );
+
+  // Clean up so the other tests see the seeded KB unchanged.
+  await page.goto(`/kbs/${kbId}/sources`);
+  await card.getByRole('button', { name: 'Disconnect Google Drive' }).click();
+  await page.getByRole('button', { name: 'Disconnect', exact: true }).click();
+  await expect(card.getByRole('button', { name: 'Connect Google Drive' })).toBeVisible();
+  await expect(
+    page.getByTestId('document-row').filter({ hasText: 'Escalation playbook' }),
+  ).toHaveCount(0);
+});

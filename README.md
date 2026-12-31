@@ -18,6 +18,13 @@ harness live in [`docmind-backend`](https://github.com/Md-Huzaifa-Islam/docmind-
 
 ![The widget on the demo website, with a citation expanded to the highlighted passage](docs/screenshots/widget.jpg)
 
+**Google Drive sync**: connect Drive, pick folders, and DocMind keeps them indexed: edits are re-indexed, deleted or moved-out files removed, and citations open the file in Drive.
+
+| ![Google Drive card on the Sources page: two synced folders with per-folder results and skipped files explained](docs/screenshots/drive-sources.jpg) | ![Folder picker: browse Drive, see which files are supported, sync a folder](docs/screenshots/drive-picker.jpg) |
+|---|---|
+
+![An answer cited from a synced Google Doc, with "Open in Google Drive"](docs/screenshots/drive-chat.jpg)
+
 **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind 4 · Radix/shadcn-style
 components · React Query · react-markdown · Recharts · vanilla-TS widget bundled with esbuild ·
 Vitest · Playwright · Docker.
